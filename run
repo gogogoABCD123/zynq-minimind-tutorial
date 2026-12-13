@@ -1,0 +1,15 @@
+#!/bin/sh
+# Run the MiniMind2-Small prompt runner.
+#
+#   ./run                      ARM build under QEMU (Zynq-7020 target, default)
+#   ./run --host               x86-64 build (much faster, for iteration)
+#   ./run --prompt "question"  one-shot question
+set -eu
+cd "$(dirname "$0")"
+PYTHON="${MINIMIND_PYTHON:-$HOME/minimind-local/.venv/bin/python}"
+
+if [ "${1:-}" = "--host" ]; then
+  shift
+  exec "$PYTHON" run_prompt.py --host "$@"
+fi
+exec "$PYTHON" run_prompt.py --arm "$@"

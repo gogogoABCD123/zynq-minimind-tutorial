@@ -1,0 +1,42 @@
+#!/bin/bash
+# Run a Vivado 2022.2 Tcl script in batch mode inside the x86-64 container.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$HOME/Applications/Docker.app/Contents/Resources/bin:$PATH"
+
+if [ "$#" -lt 1 ]; then
+  echo "用法: $0 <script.tcl> [專案子目錄]" >&2
+  echo "範例: $0 examples/blinky.tcl demo" >&2
+  exit 2
+fi
+
+SCRIPT="$1"
+PROJECT_DIR="${2:-project}"
+if [ ! -f "$SCRIPT" ]; then
+  echo "找不到腳本: $SCRIPT" >&2
+  exit 2
+fi
+case "$SCRIPT" in /*) ;; *) SCRIPT="$PWD/$SCRIPT" ;; esac
+
+mkdir -p "$ROOT/work/$PROJECT_DIR"
+LOG="$ROOT/work/$PROJECT_DIR/vivado-$(date +%Y%m%d-%H%M%S).log"
+
+echo "Vivado 批次模式：$SCRIPT"
+echo "專案輸出：$ROOT/work/$PROJECT_DIR"
+echo "日誌：$LOG"
+
+docker run --rm --platform linux/amd64 \
+  -e JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true \
+  -e LD_PRELOAD='/lib/x86_64-linux-gnu/libudev.so.1 /lib/x86_64-linux-gnu/libselinux.so.1 /lib/x86_64-linux-gnu/libz.so.1' \
+  -v "$ROOT/install:/opt/Xilinx:ro" \
+  -v "$ROOT/work:/home/user" \
+  --mount "type=bind,source=$SCRIPT,target=/scripts/input.tcl,readonly" \
+  --mount "type=bind,source=$ROOT/examples,target=/scripts/examples,readonly" \
+  vivado-2022.2-base \
+  bash -lc 'source /opt/Xilinx/Vivado/2022.2/settings64.sh >/dev/null 2>&1;
+            cd "/home/user/$1" && vivado -mode batch -nojournal -nolog -notrace \
+            -source /scripts/input.tcl 2>&1 | tee "/home/user/$1/$2" || exit ${PIPESTATUS[0]}' \
+  _ "$PROJECT_DIR" "$(basename "$LOG")"
+
+echo "完成，日誌：$LOG"
