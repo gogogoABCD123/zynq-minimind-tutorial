@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 from safetensors.numpy import load_file
 
-MODEL = Path("/Users/hsueh/minimind-local/model")
-OUT = Path("/Users/hsueh/zynq-minimind/weights")
+MODEL = Path.home() / 'minimind-local/model'
+OUT = Path(__file__).resolve().parents[1] / 'weights'
 
 
 def main():

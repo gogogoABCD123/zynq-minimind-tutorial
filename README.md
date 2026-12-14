@@ -1,6 +1,6 @@
 # MiniMind2-Small on Zynq-7020
 
-**實板更新**：[FPGA 加速與 SD 開機測試](board/README.md)。早期模擬版文檔：[Markdown](docs/technical-guide-zh-TW.md) · [PDF](docs/technical-guide-zh-TW.pdf)。
+**實板設計手冊**：[繁中 PDF](docs/Zynq-MiniMind-zh-TW.pdf) · [原文](docs/board-guide.md) · [Verilog RTL](board/rtl) · [實測](board/README.md) · [下載 PDF 和原始碼 ZIP](https://github.com/gogogoABCD123/zynq-minimind-tutorial/releases/tag/v1.0.0)。SD 已建置，冷開機待驗。早期模擬版文檔：[Markdown](docs/technical-guide-zh-TW.md)。
 
 Runs [`jingyaogong/MiniMind2-Small`](https://huggingface.co/jingyaogong/MiniMind2-Small) (26M parameters) as a standalone C program cross-compiled for **ARM Cortex-A9 (Zynq-7000)**, with a Python front end that takes prompts and verifies every reply.
 
