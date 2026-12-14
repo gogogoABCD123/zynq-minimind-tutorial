@@ -1,0 +1,12 @@
+/dts-v1/;
+#include "zynq-7000.dtsi"
+/ {
+    model = "MiniMind Zynq 7020";
+    compatible = "xlnx,zynq-7000";
+    aliases { serial0 = &uart1; mmc0 = &sdhci0; };
+    chosen { stdout-path = "serial0:115200n8"; };
+    memory@0 { device_type = "memory"; reg = <0 0x20000000>; };
+};
+&clkc { ps-clk-frequency = <33333333>; };
+&uart1 { bootph-all; status = "okay"; };
+&sdhci0 { bootph-all; status = "okay"; non-removable; bus-width = <4>; max-frequency = <25000000>; };

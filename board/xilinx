@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p build/pl
+exec docker run --rm --platform linux/amd64 -v "$HOME/vivado-2022.2/install:/opt/Xilinx:ro" -v "$PWD/build/pl:/work" -v "$PWD/board:/work/board:ro" -w /work -e HOME=/work -e LD_PRELOAD='/lib/x86_64-linux-gnu/libudev.so.1 /lib/x86_64-linux-gnu/libselinux.so.1 /lib/x86_64-linux-gnu/libz.so.1' vivado-2022.2-base bash -c 'source /opt/Xilinx/Vivado/2022.2/settings64.sh && exec "$@"' _ "$@"

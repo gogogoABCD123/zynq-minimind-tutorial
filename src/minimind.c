@@ -177,6 +177,9 @@ static void softmax_inplace(float *v, int n) {
 }
 
 static void matvec(const float *w, const float *x, float *out, int out_dim, int in_dim) {
+#ifdef BOARD_MV
+    if (board_mv(w,x,out,out_dim,in_dim)) return;
+#endif
     for (int o = 0; o < out_dim; o++) {
         const float *row = w + (size_t)o * in_dim;
         double acc = 0.0;

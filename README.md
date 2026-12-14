@@ -1,6 +1,6 @@
 # MiniMind2-Small on Zynq-7020
 
-**繁體中文技術文檔**：[Markdown](docs/technical-guide-zh-TW.md) · [PDF](docs/technical-guide-zh-TW.pdf)。Vivado 合成 RTL、XDC、Tcl、Dockerfile 與 launcher 的原始碼快照在 [`vivado/`](vivado/)。公開 repo 不含 AMD 安裝檔、Hugging Face 權重、認證資料或 board schematic。這是 CPU 推論加獨立的 blinky RTL 範例，並非已完成的 FPGA 模型加速器。
+**實板更新**：[FPGA 加速與 SD 開機測試](board/README.md)。早期模擬版文檔：[Markdown](docs/technical-guide-zh-TW.md) · [PDF](docs/technical-guide-zh-TW.pdf)。
 
 Runs [`jingyaogong/MiniMind2-Small`](https://huggingface.co/jingyaogong/MiniMind2-Small) (26M parameters) as a standalone C program cross-compiled for **ARM Cortex-A9 (Zynq-7000)**, with a Python front end that takes prompts and verifies every reply.
 
@@ -79,10 +79,7 @@ verified to match the reference to ~1e-07.
 
 ## Not done yet
 
-- **Real hardware**: no board is connected. Programming a real Zynq-7020 needs
-  a board-specific Linux image, compatible ARM hard-float runtime and a way to
-  transfer the binary and ~99 MB of weights. JTAG/XVC is only needed when
-  programming or debugging the FPGA, not for CPU-only inference.
+- **SD cold boot**: SPL and U-Boot built; physical card test pending.
 - **fp16 inference**: the ARM build keeps fp32 master weights (103 MB) because
   ARMv7 lacks native fp16 arithmetic. A fp16 variant would halve memory but
   needs careful scaling.
